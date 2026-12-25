@@ -1,3 +1,9 @@
+<p align="center">
+  <a href="https://claude.ai"><img src="https://cdn.simpleicons.org/claude" alt="Claude logo" height="72" align="middle"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.coinbase.com"><img src="https://cdn.simpleicons.org/coinbase" alt="Coinbase logo" height="120" align="middle"></a>
+</p>
+
 # Claude Coinbase MCP Trading Agent
 
 An AI crypto trading agent with no bot code: a versioned prompt that lets [Claude](https://claude.ai) trade spot crypto on Coinbase through the **Coinbase for Agents** MCP connector, on an hourly schedule.
@@ -59,7 +65,7 @@ Issues and pull requests are welcome. For a rule change, explain the reasoning a
 
 ## Disclaimer
 
-For educational purposes, not financial advice. The agent places real orders with real money, and you can lose all of it. Not affiliated with Coinbase or Anthropic.
+For educational purposes, not financial advice. The agent places real orders with real money, and you can lose all of it. Not affiliated with or endorsed by Coinbase or Anthropic. Their names and logos are trademarks of their respective owners.
 
 ## License
 
