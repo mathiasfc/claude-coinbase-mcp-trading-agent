@@ -1,0 +1,66 @@
+# Claude Coinbase MCP Trading Agent
+
+An AI crypto trading agent with no bot code: a versioned prompt that lets [Claude](https://claude.ai) trade spot crypto on Coinbase through the **Coinbase for Agents** MCP connector, on an hourly schedule.
+
+Every run starts from zero. Claude rebuilds its state from the Coinbase account itself (balances, open orders, fills), protects open positions, looks for new entries, and ends with a two-line report.
+
+> **Resumo em português:** prompt versionado para o Claude operar cripto spot na Coinbase via MCP, de hora em hora, com estratégia de momentum, trailing stop e kill switch. Copie [`prompts/momentum-v2.md`](prompts/momentum-v2.md), troque os marcadores `<...>` pelos seus valores e crie uma tarefa agendada no Claude.
+
+## Strategy: momentum v2
+
+| Area | Rule |
+| --- | --- |
+| Market | Spot only, USDC pairs, 24h volume of at least US$ 300k, no stablecoins |
+| Market filter | No new entries if BTC fell more than 4% in the last 4h |
+| Entry | Up 10% to 60% in 24h, volume at least 2x average, breakout of the 4h or 24h high |
+| Size | Up to 45% of equity for A+ setups, about 25% for the rest, 3 positions at most |
+| Exit | Two halves: one targets +25% to +30%, the other is a runner that exits on its stop |
+| Initial stop | 8% to 12% below entry, attached to the buy order |
+| Trailing stop | Moves up at +15%, +25% and +40%, never down |
+| Time stop | Sells after 24h if the result is between -3% and +3% |
+| Re-entry | 48h cooldown after a sale, unless the coin breaks its 24h high on strong volume |
+| Kill switch | Level 1 blocks new entries. Level 2 sells everything and disables the task |
+
+The full rules are in [`prompts/momentum-v2.md`](prompts/momentum-v2.md). The prompt is written in Brazilian Portuguese; you can ask Claude to translate it.
+
+## Setup
+
+1. **Create a dedicated Coinbase portfolio** and fund it only with what the agent may trade. The prompt forbids touching your default portfolio.
+2. **Connect Coinbase to Claude** using the Coinbase for Agents connector (`https://agents.coinbase.com/mcp`), and authorize only the dedicated portfolio.
+3. **Get your portfolio IDs** by asking Claude to list your Coinbase portfolios.
+4. **Copy the prompt** and replace the placeholders below.
+5. **Create a scheduled task in Claude** with that prompt, the Coinbase connector enabled and an hourly schedule, for example `47 * * * *`.
+6. **Watch the first runs** and check the orders in Coinbase.
+
+### Placeholders
+
+| Placeholder | Value |
+| --- | --- |
+| `<TRADING_PORTFOLIO_ID>` | ID of the dedicated portfolio |
+| `<TRADING_PORTFOLIO_NAME>` | Name of the dedicated portfolio |
+| `<DEFAULT_PORTFOLIO_ID>` | ID of your default portfolio, which the agent must never touch |
+| `<PATRIMONIO_INICIAL>` | Starting equity in USDC |
+| `<DATA_INICIO>` | Start date and time |
+| `<KILL_SWITCH_1>` | Equity that blocks new entries, for example 85% of the start |
+| `<KILL_SWITCH_2>` | Equity that sells everything and stops, for example 75% of the start |
+
+The daily summary assumes the Brasília time zone (UTC-3). Adjust the times in step 4 of the prompt if you live elsewhere.
+
+## Good to know
+
+- Trailing stops are updated only when the task runs. Between runs, the bracket orders already on Coinbase protect the position.
+- The kill switch is also checked once per run, so losses can go past its levels between runs.
+- A prompt is not a hard limit. Portfolio permissions on Coinbase are what actually restrict the agent.
+- Never commit real portfolio IDs, order IDs or API keys to a fork.
+
+## Contributing
+
+Issues and pull requests are welcome. For a rule change, explain the reasoning and add an entry to [`CHANGELOG.md`](CHANGELOG.md).
+
+## Disclaimer
+
+For educational purposes, not financial advice. The agent places real orders with real money, and you can lose all of it. Not affiliated with Coinbase or Anthropic.
+
+## License
+
+[MIT](LICENSE)
