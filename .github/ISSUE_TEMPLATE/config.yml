@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question
+    url: https://github.com/mathiasfc/claude-coinbase-mcp-trading-agent/discussions/categories/q-a
+    about: Setup help and questions about how the agent works.
+  - name: Show your setup or results
+    url: https://github.com/mathiasfc/claude-coinbase-mcp-trading-agent/discussions/categories/show-and-tell
+    about: Share how you use or adapted the prompt.
+  - name: Share a prompt
+    url: https://github.com/mathiasfc/claude-coinbase-mcp-trading-agent/blob/main/CONTRIBUTING.md#share-a-prompt
+    about: Prompts are added through pull requests. Read the guide first.

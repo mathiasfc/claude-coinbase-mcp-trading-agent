@@ -1,0 +1,35 @@
+name: Suggest a rule change
+description: Propose a change to the momentum strategy.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: current
+    attributes:
+      label: Current rule
+      description: Quote the rule, or say that it is a new one.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed rule
+      description: Be specific, with numbers where they apply.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why?
+      description: What does it improve, and what could get worse? Include evidence if you have it, without balances or IDs.
+    validations:
+      required: true
+  - type: dropdown
+    id: tested
+    attributes:
+      label: Have you tested it?
+      options:
+        - Not tested
+        - Backtest or paper trading
+        - Real money
+    validations:
+      required: true

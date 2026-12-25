@@ -70,7 +70,11 @@ UTC times do not follow daylight saving, so update the last two when your clock 
 
 ## Contributing
 
-Issues and pull requests are welcome. For a rule change, explain the reasoning, update both language versions and add an entry to [`CHANGELOG.md`](CHANGELOG.md).
+- **Questions:** ask in [Discussions](https://github.com/mathiasfc/claude-coinbase-mcp-trading-agent/discussions).
+- **Problems and rule ideas:** [open an issue](https://github.com/mathiasfc/claude-coinbase-mcp-trading-agent/issues/new/choose).
+- **Your own prompt:** open a pull request adding it to [`prompts/community/`](prompts/community/).
+
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first. Never post keys, IDs or balances.
 
 ## Disclaimer
 
