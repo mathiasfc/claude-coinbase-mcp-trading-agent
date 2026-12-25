@@ -10,7 +10,7 @@ An AI crypto trading agent with no bot code: a versioned prompt that lets [Claud
 
 Every run starts from zero. Claude rebuilds its state from the Coinbase account itself (balances, open orders, fills), protects open positions, looks for new entries, and ends with a two-line report.
 
-> **Resumo em português:** prompt versionado para o Claude operar cripto spot na Coinbase via MCP, de hora em hora, com estratégia de momentum, trailing stop e kill switch. Copie [`prompts/momentum-v2.md`](prompts/momentum-v2.md), troque os marcadores `<...>` pelos seus valores e crie uma tarefa agendada no Claude.
+> **Resumo em português:** prompt versionado para o Claude operar cripto spot na Coinbase via MCP, de hora em hora, com estratégia de momentum, trailing stop e kill switch. Copie [`prompts/momentum-v2.pt-BR.md`](prompts/momentum-v2.pt-BR.md), troque os marcadores `<...>` pelos seus valores e crie uma tarefa agendada no Claude.
 
 ## Strategy: momentum v2
 
@@ -27,7 +27,12 @@ Every run starts from zero. Claude rebuilds its state from the Coinbase account 
 | Re-entry | 48h cooldown after a sale, unless the coin breaks its 24h high on strong volume |
 | Kill switch | Level 1 blocks new entries. Level 2 sells everything and disables the task |
 
-The full rules are in [`prompts/momentum-v2.md`](prompts/momentum-v2.md). The prompt is written in Brazilian Portuguese; you can ask Claude to translate it.
+The full rules are in the prompt, available in two languages:
+
+- **English:** [`prompts/momentum-v2.md`](prompts/momentum-v2.md)
+- **Brazilian Portuguese:** [`prompts/momentum-v2.pt-BR.md`](prompts/momentum-v2.pt-BR.md)
+
+The Portuguese version is the original and the one running live. The English version is a translation with the same trading rules and has not been run live yet.
 
 ## Setup
 
@@ -45,12 +50,16 @@ The full rules are in [`prompts/momentum-v2.md`](prompts/momentum-v2.md). The pr
 | `<TRADING_PORTFOLIO_ID>` | ID of the dedicated portfolio |
 | `<TRADING_PORTFOLIO_NAME>` | Name of the dedicated portfolio |
 | `<DEFAULT_PORTFOLIO_ID>` | ID of your default portfolio, which the agent must never touch |
-| `<PATRIMONIO_INICIAL>` | Starting equity in USDC |
-| `<DATA_INICIO>` | Start date and time |
+| `<INITIAL_EQUITY>` | Starting equity in USDC |
+| `<START_DATE>` | Start date and time |
 | `<KILL_SWITCH_1>` | Equity that blocks new entries, for example 85% of the start |
 | `<KILL_SWITCH_2>` | Equity that sells everything and stops, for example 75% of the start |
+| `<LANGUAGE>` | English prompt only. Language of the reports |
+| `<TIMEZONE>` | English prompt only. Your time zone, for example `New York (UTC-5)` |
+| `<SUMMARY_HOUR_UTC>` | English prompt only. UTC hour when it is 23:00 for you, for example `04` for UTC-5 |
+| `<DAY_START_UTC>` | English prompt only. UTC time when it is midnight for you, for example `05:00` for UTC-5 |
 
-The daily summary assumes the Brasília time zone (UTC-3). Adjust the times in step 4 of the prompt if you live elsewhere.
+UTC times do not follow daylight saving, so update the last two when your clock changes. The Portuguese prompt has Brazilian Portuguese and the Brasília time zone (UTC-3) built in.
 
 ## Good to know
 
@@ -61,7 +70,7 @@ The daily summary assumes the Brasília time zone (UTC-3). Adjust the times in s
 
 ## Contributing
 
-Issues and pull requests are welcome. For a rule change, explain the reasoning and add an entry to [`CHANGELOG.md`](CHANGELOG.md).
+Issues and pull requests are welcome. For a rule change, explain the reasoning, update both language versions and add an entry to [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Disclaimer
 

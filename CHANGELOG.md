@@ -11,3 +11,5 @@ Revised after reviewing 47 trades. Most of the profit came from a few coins that
 - Stricter entry filter.
 - Re-entry rule with a 48h cooldown.
 - Position size based on setup quality.
+
+2026-12-25: added an English translation of the prompt. No rule changes.
